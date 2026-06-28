@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Syne", sans-serif;
+  --font-space: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  
+  --color-pastel-red: #fee2e2;
+  --color-pastel-orange: #ffedd5;
+  --color-pastel-yellow: #fef9c3;
+  --color-pastel-green: #d1fae5;
+  --color-pastel-cyan: #ecfeff;
+  --color-pastel-blue: #e0f2fe;
+  --color-pastel-purple: #e0e7ff;
+  --color-pastel-pink: #fce7f3;
+  --color-pastel-offwhite: #fafafa;
+
+  /* Overriding default pink/pastel references with high-end, neutral executive tones */
+  --color-pink-50: #f8fafc;
+  --color-pink-100: #e2e8f0;
+  --color-pink-200: #cbd5e1;
+  --color-pink-300: #94a3b8;
+  --color-pink-400: #64748b;
+  --color-pink-500: #475569;
+  --color-pink-600: #334155;
+  --color-pink-700: #1e293b;
+  --color-pink-800: #0f172a;
+
+  /* Deep enterprise slate */
+  --color-slate-400: #94a3b8;
+  --color-slate-500: #64748b;
+  --color-slate-600: #475569;
+  --color-slate-700: #334155;
+  --color-slate-800: #1e293b;
+}
+
+@layer base {
+  body {
+    @apply antialiased bg-slate-50 text-slate-900 selection:bg-indigo-100 selection:text-indigo-900;
+    background-image: 
+      radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.03) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.03) 0px, transparent 50%);
+    background-size: 100% 100%;
+    background-attachment: fixed;
+  }
+}
+
+/* Eliminate bouncy animations */
+.kawaii-float {
+  transform: none !important;
+}
+
+.kawaii-wiggle {
+  transform: none !important;
+}
+
+.kawaii-pulse {
+  animation: none !important;
+}
+
+/* Minimalist professional scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Custom dark mode variant for Tailwind CSS v4 */
+@variant dark (&:where(.dark, .dark *));
+
+/* Professional dark mode overrides */
+.dark {
+  --color-pastel-offwhite: #0b0f19;
+  
+  --color-slate-800: #f8fafc; /* main text */
+  --color-slate-700: #f1f5f9; /* subheadings */
+  --color-slate-600: #e2e8f0; /* descriptive text */
+  --color-slate-500: #94a3b8; /* captions */
+  --color-slate-400: #64748b; /* muted */
+  
+  --color-pink-50: #0f172a;
+  --color-pink-100: #1e293b;
+  --color-pink-150: #334155;
+  --color-pink-200: #475569;
+}
+
+/* Base body background for dark mode */
+body.dark {
+  background-color: #0b0f19;
+  color: #f1f5f9;
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(59, 130, 246, 0.05) 0px, transparent 50%);
+  background-size: 100% 100%;
+  background-attachment: fixed;
+}
+
+/* Global inputs, textareas, selects inside dark mode */
+.dark input, 
+.dark textarea, 
+.dark select {
+  background-color: #0f172a !important;
+  border-color: #334155 !important;
+  color: #f8fafc !important;
+}
+
+.dark input::placeholder, 
+.dark textarea::placeholder {
+  color: #475569 !important;
+}
+
+/* Professional card style overrides for dark mode */
+.dark .bg-white {
+  background-color: #0f172a !important;
+  border-color: #1e293b !important;
+  box-shadow: 0 4px 20px -2px rgba(2, 6, 23, 0.4) !important;
+}
+
+/* Scrollbar styling in dark mode */
+.dark ::-webkit-scrollbar-track {
+  background: transparent;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* --- Professional 3D & Tactile Styling System --- */
+
+/* 3D Premium Cards with beveled bottoms, soft specular overlays, and lift-up translations */
+.card-3d {
+  position: relative;
+  background-color: var(--color-white);
+  border: 1px solid rgba(226, 232, 240, 0.85);
+  box-shadow: 
+    0 1px 0px rgba(255, 255, 255, 0.8) inset,
+    0 4px 6px -1px rgba(0, 0, 0, 0.03),
+    0 10px 20px -3px rgba(99, 102, 241, 0.04),
+    0 12px 24px -4px rgba(99, 102, 241, 0.02);
+  border-bottom: 3.5px solid rgba(148, 163, 184, 0.45);
+  border-radius: 1.25rem;
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.card-3d:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 1px 0px rgba(255, 255, 255, 0.95) inset,
+    0 12px 24px -3px rgba(0, 0, 0, 0.06),
+    0 22px 35px -5px rgba(99, 102, 241, 0.07);
+  border-bottom-color: rgba(99, 102, 241, 0.6);
+}
+.dark .card-3d {
+  background-color: #0f172a;
+  border-color: rgba(30, 41, 59, 0.9);
+  box-shadow: 
+    0 1px 0px rgba(255, 255, 255, 0.05) inset,
+    0 4px 12px rgba(2, 6, 23, 0.5),
+    0 12px 30px rgba(2, 6, 23, 0.4);
+  border-bottom: 3.5px solid rgba(15, 23, 42, 0.95);
+}
+.dark .card-3d:hover {
+  border-bottom-color: rgba(99, 102, 241, 0.5);
+  box-shadow: 
+    0 1px 0px rgba(255, 255, 255, 0.08) inset,
+    0 14px 32px rgba(2, 6, 23, 0.6),
+    0 24px 48px rgba(2, 6, 23, 0.55);
+}
+
+/* Tactile 3D Buttons (physically depress when clicked) */
+.btn-3d {
+  position: relative;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 3px 0px #cbd5e1;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
+  transform: translateY(0);
+}
+.btn-3d:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0px #cbd5e1;
+}
+.btn-3d:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0px #cbd5e1;
+}
+
+.btn-3d-indigo {
+  position: relative;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 3px 0px #4338ca;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+.btn-3d-indigo:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0px #3730a3;
+}
+.btn-3d-indigo:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0px #3730a3;
+}
+
+.btn-3d-emerald {
+  position: relative;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 3px 0px #047857;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+.btn-3d-emerald:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0px #065f46;
+}
+.btn-3d-emerald:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0px #065f46;
+}
+
+.btn-3d-rose {
+  position: relative;
+  transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 3px 0px #be185d;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12) !important;
+}
+.btn-3d-rose:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0px #9d174d;
+}
+.btn-3d-rose:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0px #9d174d;
+}
+
+/* Dark mode overrides for 3D buttons */
+.dark .btn-3d {
+  box-shadow: 0 3px 0px #1e293b;
+}
+.dark .btn-3d:hover {
+  box-shadow: 0 4px 0px #1e293b;
+}
+.dark .btn-3d:active {
+  box-shadow: 0 1px 0px #1e293b;
+}
+.dark .btn-3d-indigo {
+  box-shadow: 0 3px 0px #1e1b4b;
+}
+.dark .btn-3d-indigo:hover {
+  box-shadow: 0 4px 0px #1e1b4b;
+}
+.dark .btn-3d-indigo:active {
+  box-shadow: 0 1px 0px #1e1b4b;
+}
+.dark .btn-3d-emerald {
+  box-shadow: 0 3px 0px #022c22;
+}
+.dark .btn-3d-emerald:hover {
+  box-shadow: 0 4px 0px #022c22;
+}
+.dark .btn-3d-emerald:active {
+  box-shadow: 0 1px 0px #022c22;
+}
+.dark .btn-3d-rose {
+  box-shadow: 0 3px 0px #500724;
+}
+.dark .btn-3d-rose:hover {
+  box-shadow: 0 4px 0px #500724;
+}
+.dark .btn-3d-rose:active {
+  box-shadow: 0 1px 0px #500724;
+}
+
+/* Inset physical fields (gives inputs a 3D pressed-into-the-screen feel) */
+.input-3d {
+  box-shadow: 
+    0 1.5px 3px rgba(0, 0, 0, 0.04) inset,
+    0 1px 2px rgba(0, 0, 0, 0.02) inset;
+  transition: all 0.2s ease;
+}
+.input-3d:focus {
+  box-shadow: 
+    0 1px 2px rgba(0, 0, 0, 0.02) inset,
+    0 0 0 2px rgba(99, 102, 241, 0.15);
+}
+.dark .input-3d {
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.25) inset,
+    0 1px 1.5px rgba(0, 0, 0, 0.2) inset;
+}
+.dark .input-3d:focus {
+  box-shadow: 
+    0 1px 1.5px rgba(0, 0, 0, 0.1) inset,
+    0 0 0 2px rgba(99, 102, 241, 0.25);
+}
+
+/* Elegant Glossmorphic Panels */
+.glass-3d {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-bottom-width: 3px;
+  border-bottom-color: rgba(226, 232, 240, 0.8);
+  box-shadow: 
+    0 1px 0px rgba(255, 255, 255, 0.8) inset,
+    0 8px 32px -6px rgba(99, 102, 241, 0.05);
+}
+.dark .glass-3d {
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom-width: 3px;
+  border-bottom-color: rgba(15, 23, 42, 0.9);
+  box-shadow: 
+    0 1px 0px rgba(255, 255, 255, 0.05) inset,
+    0 12px 35px -8px rgba(0, 0, 0, 0.45);
+}
+
+/* 3D raised badge indicators */
+.badge-3d {
+  box-shadow: 
+    0 1px 0px rgba(255, 255, 255, 0.3) inset,
+    0 1.5px 3px rgba(0, 0, 0, 0.06);
+}
+.dark .badge-3d {
+  box-shadow: 
+    0 1px 0px rgba(255, 255, 255, 0.05) inset,
+    0 2px 4px rgba(2, 6, 23, 0.4);
+}

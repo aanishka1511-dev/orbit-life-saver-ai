@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AntiGravity - Proactive AI Productivity Companion</title>
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Outfit:wght@450;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif'],
+          },
+          animation: {
+            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'float': 'float 6s ease-in-out infinite',
+            'glow-pulse': 'glow-pulse 2s ease-in-out infinite',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Premium Visual Tokens */
+    :root {
+      --bg-space: #070913;
+      --card-glass: rgba(15, 23, 42, 0.55);
+      --border-glass: rgba(99, 102, 241, 0.15);
+      --glow-purple: rgba(139, 92, 246, 0.35);
+      --glow-mint: rgba(16, 185, 129, 0.25);
+      --glow-rose: rgba(244, 63, 94, 0.3);
+    }
+
+    body {
+      background-color: var(--bg-space);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 50% 50%, rgba(16, 185, 129, 0.04) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient Nebulas */
+    .nebula-purple {
+      position: absolute;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, transparent 70%);
+      filter: blur(40px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .nebula-emerald {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.08) 0%, transparent 70%);
+      filter: blur(50px);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Glassmorphic Utilities */
+    .glass-card {
+      background: var(--card-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-card:hover {
+      border-color: rgba(99, 102, 241, 0.35);
+      box-shadow: 0 12px 40px 0 rgba(99, 102, 241, 0.12);
+    }
+
+    .glass-input {
+      background: rgba(3, 7, 18, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: all 0.3s ease;
+    }
+
+    .glass-input:focus {
+      border-color: rgba(139, 92, 246, 0.6);
+      box-shadow: 0 0 15px rgba(139, 92, 246, 0.2);
+      outline: none;
+    }
+
+    /* Floating Micro-Animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .hover-float:hover {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* High Risk Pulsing Border */
+    @keyframes border-pulse {
+      0%, 100% { border-color: rgba(244, 63, 94, 0.3); box-shadow: 0 0 10px rgba(244, 63, 94, 0.1); }
+      50% { border-color: rgba(244, 63, 94, 0.95); box-shadow: 0 0 25px rgba(244, 63, 94, 0.45); }
+    }
+    .risk-escalated {
+      animation: border-pulse 2s infinite ease-in-out;
+    }
+
+    /* Waveform Animation for Mic */
+    .waveform-bar {
+      width: 4px;
+      height: 8px;
+      background-color: #8b5cf6;
+      border-radius: 9999px;
+      transition: height 0.15s ease-in-out;
+      animation: waveform 1s ease-in-out infinite alternate;
+    }
+    @keyframes waveform {
+      0% { height: 6px; }
+      100% { height: 32px; }
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.2);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(99, 102, 241, 0.3);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.6);
+    }
+  </style>
+</head>
+<body class="text-slate-200 min-h-screen flex flex-col font-sans overflow-x-hidden selection:bg-violet-500/30 selection:text-violet-200">
+
+  <!-- Ambient Nebulas Background Elements -->
+  <div class="nebula-purple top-10 left-10"></div>
+  <div class="nebula-emerald bottom-20 right-10"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="border-b border-slate-800/60 px-8 py-5 flex flex-col md:flex-row justify-between items-center bg-slate-950/70 backdrop-blur-xl sticky top-0 z-50">
+    <div class="flex items-center space-x-3 mb-4 md:mb-0 cursor-default">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-violet-600 via-indigo-600 to-emerald-500 flex items-center justify-center shadow-lg shadow-violet-500/20">
+        <span class="text-xl font-bold text-white tracking-tighter">AG</span>
+      </div>
+      <div>
+        <h1 class="text-2xl font-black font-display tracking-tight bg-gradient-to-r from-violet-400 via-indigo-200 to-emerald-400 bg-clip-text text-transparent">AntiGravity</h1>
+        <p class="text-[10px] text-slate-500 font-semibold tracking-widest uppercase">Proactive AI Companion</p>
+      </div>
+    </div>
+    
+    <!-- API Key Input Field -->
+    <div class="flex items-center space-x-3 bg-slate-900/60 p-1.5 rounded-xl border border-slate-800/80 w-full md:w-auto">
+      <div class="pl-3 text-slate-500">🔑</div>
+      <input type="password" id="apiKeyInput" placeholder="Paste Gemini API Key from Google AI Studio..." class="px-3 py-2 text-xs bg-slate-950/80 border border-slate-800/60 rounded-lg focus:outline-none focus:border-violet-500 text-slate-200 w-full md:w-64" />
+      <button onclick="saveApiKey()" class="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-xs font-bold px-4 py-2 rounded-lg transition-all duration-300 text-white shadow-md shadow-violet-600/10 active:scale-95">Save</button>
+    </div>
+  </nav>
+
+  <!-- Main Grid Layout -->
+  <main class="flex-grow p-6 lg:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 max-w-[1600px] mx-auto w-full">
+    
+    <!-- LEFT SIDEBAR: Voice Capture & Fast Demos -->
+    <section class="lg:col-span-3 space-y-6">
+      
+      <!-- Quantum Intake Panel -->
+      <div class="glass-card rounded-2xl p-6 space-y-5 relative overflow-hidden group">
+        <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-violet-500 to-indigo-500"></div>
+        
+        <div class="flex justify-between items-center">
+          <h2 class="text-md font-bold font-display tracking-wide uppercase text-violet-400">Quantum Intake</h2>
+          <span class="text-[10px] bg-violet-500/10 text-violet-300 px-2 py-0.5 rounded-full font-mono">WebSpeech v1.0</span>
+        </div>
+        
+        <!-- Voice Waveform and Controls -->
+        <div class="flex flex-col items-center justify-center p-6 bg-slate-950/50 rounded-2xl border border-slate-800/40 relative">
+          <!-- Pulse wave visuals when listening -->
+          <div id="waveform" class="hidden flex items-end justify-center space-x-1.5 h-10 mb-4">
+            <div class="waveform-bar" style="animation-delay: 0.1s"></div>
+            <div class="waveform-bar" style="animation-delay: 0.3s"></div>
+            <div class="waveform-bar" style="animation-delay: 0.5s"></div>
+            <div class="waveform-bar" style="animation-delay: 0.2s"></div>
+            <div class="waveform-bar" style="animation-delay: 0.4s"></div>
+          </div>
+          
+          <button id="micBtn" onclick="toggleListening()" class="w-16 h-16 bg-gradient-to-tr from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl shadow-violet-500/25 active:scale-95 text-white text-2xl relative z-10">
+            🎤
+          </button>
+          
+          <p id="statusMsg" class="text-xs text-slate-400 text-center mt-4 leading-relaxed px-2">Click the orb to speak your task chaos.</p>
+          <p id="transcriptText" class="text-xs italic text-slate-300 mt-2 text-center max-h-16 overflow-y-auto font-medium"></p>
+        </div>
+
+        <div class="relative flex py-1 items-center">
+          <div class="flex-grow border-t border-slate-800/60"></div>
+          <span class="flex-shrink mx-3 text-[10px] text-slate-500 uppercase tracking-widest font-semibold">Or manual input</span>
+          <div class="flex-grow border-t border-slate-800/60"></div>
+        </div>
+
+        <!-- Text input fallback -->
+        <div class="flex flex-col space-y-2">
+          <input type="text" id="manualInput" placeholder="Describe task, deadline, effort..." class="glass-input px-4 py-3 rounded-xl text-slate-200 text-xs placeholder:text-slate-600 focus:ring-1 focus:ring-violet-500" />
+          <button onclick="submitManualInput()" class="w-full bg-slate-900 hover:bg-slate-850 border border-slate-800 text-xs font-bold py-2.5 rounded-xl transition text-slate-300">Parse Task</button>
+        </div>
+      </div>
+
+      <!-- Quick Demo Presets -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <h3 class="text-xs font-bold font-display tracking-wider uppercase text-slate-400">Demo Presets</h3>
+        <p class="text-[10px] text-slate-500 leading-relaxed">Click any preset to simulate voice chaos immediately:</p>
+        <div class="space-y-2">
+          <button onclick="runPreset(1)" class="w-full text-left p-2.5 rounded-xl bg-slate-950/40 hover:bg-slate-900/60 border border-slate-850 hover:border-slate-800 text-xs text-slate-300 hover:text-white transition truncate">
+            📝 "Chemistry lab report by Friday morning, takes 3 hours, hard work"
+          </button>
+          <button onclick="runPreset(2)" class="w-full text-left p-2.5 rounded-xl bg-slate-950/40 hover:bg-slate-900/60 border border-slate-850 hover:border-slate-800 text-xs text-slate-300 hover:text-white transition truncate">
+            🔥 "Investor proposal due tomorrow 5 PM, critical, need to prep slides"
+          </button>
+          <button onclick="runPreset(3)" class="w-full text-left p-2.5 rounded-xl bg-slate-950/40 hover:bg-slate-900/60 border border-slate-850 hover:border-slate-800 text-xs text-slate-300 hover:text-white transition truncate">
+            💡 "Clean study space this evening, easy task, low urgency"
+          </button>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- CENTER DASHBOARD: Priority Matrix & Timelines -->
+    <section class="lg:col-span-6 space-y-8">
+      
+      <!-- Priority Matrix Grid -->
+      <div class="glass-card rounded-2xl p-6 space-y-4 relative">
+        <div class="absolute top-0 right-10 w-24 h-24 bg-indigo-500/5 rounded-full filter blur-2xl"></div>
+        <div class="flex justify-between items-center">
+          <div>
+            <h2 class="text-lg font-bold font-display text-slate-100">Eisenhower Priority Matrix</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Automatically categorized via Gemini API</p>
+          </div>
+          <button onclick="clearTasks()" class="text-[10px] hover:text-rose-400 font-semibold transition text-slate-500 uppercase tracking-widest">Clear All</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          
+          <!-- Quadrant: Do First -->
+          <div class="bg-gradient-to-br from-rose-950/20 to-slate-950/40 border border-rose-950/50 rounded-xl p-4 min-h-[220px] flex flex-col">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold text-rose-400 flex items-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-rose-500 mr-2 animate-pulse"></span>
+                1. DO FIRST
+              </span>
+              <span class="text-[9px] text-slate-500 uppercase font-semibold">Urgent & Important</span>
+            </div>
+            <div id="q-do-first" class="space-y-2 flex-grow overflow-y-auto max-h-[250px]"></div>
+          </div>
+
+          <!-- Quadrant: Schedule -->
+          <div class="bg-gradient-to-br from-amber-950/15 to-slate-950/40 border border-amber-950/40 rounded-xl p-4 min-h-[220px] flex flex-col">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold text-amber-400 flex items-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-500 mr-2"></span>
+                2. SCHEDULE
+              </span>
+              <span class="text-[9px] text-slate-500 uppercase font-semibold">Important, Not Urgent</span>
+            </div>
+            <div id="q-schedule" class="space-y-2 flex-grow overflow-y-auto max-h-[250px]"></div>
+          </div>
+
+          <!-- Quadrant: Delegate -->
+          <div class="bg-gradient-to-br from-blue-950/20 to-slate-950/40 border border-blue-950/50 rounded-xl p-4 min-h-[220px] flex flex-col">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold text-blue-400 flex items-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-blue-500 mr-2"></span>
+                3. DELEGATE
+              </span>
+              <span class="text-[9px] text-slate-500 uppercase font-semibold">Urgent, Not Important</span>
+            </div>
+            <div id="q-delegate" class="space-y-2 flex-grow overflow-y-auto max-h-[250px]"></div>
+          </div>
+
+          <!-- Quadrant: Defer -->
+          <div class="bg-gradient-to-br from-slate-900/40 to-slate-950/40 border border-slate-800 rounded-xl p-4 min-h-[220px] flex flex-col">
+            <div class="flex justify-between items-center mb-3">
+              <span class="text-xs font-bold text-slate-400 flex items-center">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-500 mr-2"></span>
+                4. ELIMINATE
+              </span>
+              <span class="text-[9px] text-slate-500 uppercase font-semibold">Neither</span>
+            </div>
+            <div id="q-defer" class="space-y-2 flex-grow overflow-y-auto max-h-[250px]"></div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Calendar Sync Timeline Mock -->
+      <div class="glass-card rounded-2xl p-6 space-y-4">
+        <div class="flex justify-between items-center">
+          <div>
+            <h3 class="text-md font-bold font-display text-slate-100">Live Google Calendar Sync</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Focus blocks scheduled automatically</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-300 text-[9px] font-mono font-semibold">Connected</span>
+        </div>
+        
+        <div id="calendarMockList" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1">
+          <p class="text-slate-500 text-center py-6 text-xs">Your calendar is currently clear. Add a task to block focus time.</p>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- RIGHT SIDEBAR: Guardian & Plan Streaming -->
+    <section class="lg:col-span-3 space-y-6">
+      
+      <!-- Micro Action Planner Terminal -->
+      <div class="glass-card rounded-2xl p-6 space-y-4 relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-full h-[3px] bg-gradient-to-r from-emerald-500 to-teal-500"></div>
+        <h2 class="text-md font-bold font-display tracking-wide uppercase text-emerald-400">Action Planner</h2>
+        
+        <div id="selectedTaskDetails" class="hidden space-y-4">
+          <div class="bg-slate-950/60 p-3.5 rounded-xl border border-slate-850">
+            <h3 id="focusTitle" class="font-bold text-slate-100 text-sm truncate">Task Title</h3>
+            <div class="flex justify-between mt-2 text-[10px] text-slate-500">
+              <span id="focusMetaDeadline">Due: -</span>
+              <span id="focusMetaDuration" class="font-mono text-emerald-400 font-semibold">- hrs</span>
+            </div>
+          </div>
+          
+          <button onclick="requestActionPlan()" id="planBtn" class="w-full bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 font-bold py-2.5 rounded-xl transition text-xs text-white shadow-md shadow-emerald-700/10 active:scale-95">Generate Focus Plan</button>
+          
+          <!-- Code Terminal output block -->
+          <div id="planOutputContainer" class="hidden space-y-2">
+            <span class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Active Action Guide</span>
+            <div id="planText" class="p-4 bg-slate-950 border border-slate-900 rounded-xl text-[11px] leading-relaxed font-mono text-emerald-300 max-h-[220px] overflow-y-auto whitespace-pre-wrap"></div>
+          </div>
+        </div>
+
+        <div id="noTaskSelected" class="py-12 text-center text-slate-500 text-xs">
+          Select any task from the matrix to trigger the focus engine.
+        </div>
+      </div>
+
+      <!-- Deadline Guardian Watches -->
+      <div id="guardianCard" class="glass-card rounded-2xl p-6 space-y-4 border border-rose-950/30 hidden">
+        <h2 class="text-md font-bold font-display tracking-wide uppercase text-rose-400 flex items-center">
+          <span class="w-2 h-2 rounded-full bg-rose-500 mr-2 animate-ping"></span>
+          Deadline Guardian
+        </h2>
+        
+        <div class="space-y-3">
+          <div class="bg-rose-950/15 p-3 rounded-lg border border-rose-900/40 text-xs leading-relaxed text-rose-300">
+            <p class="font-semibold">⚠️ Attention Required!</p>
+            <p class="mt-1 text-[11px]">The task is highly urgent and has not been completed. Risk index is critical.</p>
+          </div>
+          
+          <!-- Action proposals -->
+          <div class="space-y-2">
+            <button onclick="draftApology()" class="w-full bg-rose-900/40 hover:bg-rose-900/60 border border-rose-800 text-[10px] font-bold py-2 rounded-lg text-rose-200 transition">
+              Draft Apology Email (Gmail)
+            </button>
+            <button onclick="alert('Rescheduled meetings to clear calendar focus block!')" class="w-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-[10px] py-2 rounded-lg text-slate-300 transition">
+              Clear My Schedule Focus Block
+            </button>
+          </div>
+
+          <!-- Email text block display -->
+          <div id="emailDraftContainer" class="hidden space-y-1.5">
+            <span class="text-[9px] text-rose-400 font-bold uppercase tracking-widest">Email Draft:</span>
+            <div id="emailDraftText" class="p-3 bg-slate-950 border border-rose-900/30 rounded-lg text-[10px] font-mono text-slate-300 max-h-36 overflow-y-auto whitespace-pre-wrap"></div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    // System core state
+    let apiKey = localStorage.getItem("GEMINI_API_KEY") || "";
+    if (apiKey) document.getElementById("apiKeyInput").value = apiKey;
+    
+    let tasks = [];
+    let selectedTaskId = null;
+    let recognition = null;
+    let isListening = false;
+
+    // Load initial keys
+    function saveApiKey() {
+      const key = document.getElementById("apiKeyInput").value.trim();
+      if (key) {
+        localStorage.setItem("GEMINI_API_KEY", key);
+        apiKey = key;
+        alert("API Key saved securely inside browser!");
+      }
+    }
+
+    // Run preset mockup queries directly (super fast demos)
+    async function runPreset(id) {
+      let prompt = "";
+      if (id === 1) prompt = "Finish my Chemistry lab report by Friday morning at 9 AM. High priority, takes about 3 hours, hard workload.";
+      if (id === 2) prompt = "Draft the pitch proposal deck due tomorrow afternoon at 5 PM. It is critical, high impact, takes 2 hours.";
+      if (id === 3) prompt = "Clean up my bedroom and desk tonight. Easy work, not urgent.";
+
+      document.getElementById("manualInput").value = prompt;
+      await processInputText(prompt);
+    }
+
+    // Speech controls
+    function toggleListening() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert("Your web browser does not support voice recognition. Please use manual input or presets.");
+        return;
+      }
+
+      if (!recognition) {
+        recognition = new SpeechRecognition();
+        recognition.continuous = false;
+        recognition.lang = 'en-US';
+
+        recognition.onstart = () => {
+          isListening = true;
+          document.getElementById("micBtn").innerText = "🛑";
+          document.getElementById("micBtn").className = "w-16 h-16 bg-gradient-to-tr from-rose-600 to-pink-600 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl active:scale-95 text-white text-2xl z-10 animate-pulse";
+          document.getElementById("waveform").classList.remove("hidden");
+          document.getElementById("statusMsg").innerText = "Speak now! Describe your task...";
+        };
+
+        recognition.onend = () => {
+          isListening = false;
+          document.getElementById("micBtn").innerText = "🎤";
+          document.getElementById("micBtn").className = "w-16 h-16 bg-gradient-to-tr from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 rounded-full flex items-center justify-center transition-all duration-300 shadow-xl active:scale-95 text-white text-2xl z-10";
+          document.getElementById("waveform").classList.add("hidden");
+          document.getElementById("statusMsg").innerText = "Thinking...";
+        };
+
+        recognition.onresult = async (event) => {
+          const text = event.results[0][0].transcript;
+          document.getElementById("transcriptText").innerText = `"${text}"`;
+          await processInputText(text);
+        };
+      }
+
+      if (isListening) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+
+    async function submitManualInput() {
+      const input = document.getElementById("manualInput");
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = "";
+      await processInputText(text);
+    }
+
+    // Process tasks using Gemini Structured Outputs (JSON Schema)
+    async function processInputText(rawText) {
+      if (!apiKey) {
+        alert("Please save your Google AI Studio API Key in the top navbar input first.");
+        return;
+      }
+      
+      document.getElementById("statusMsg").innerText = "Gemini is structuring your task...";
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Parse this task details: "${rawText}". Assume the current date/time is: ${new Date().toString()}` }] }],
+            generationConfig: {
+              responseMimeType: "application/json",
+              responseSchema: {
+                type: "object",
+                properties: {
+                  title: { type: "string" },
+                  deadline: { type: "string" },
+                  durationHours: { type: "number" },
+                  urgency: { type: "string", enum: ["Low", "Medium", "High"] },
+                  impact: { type: "string", enum: ["Low", "Medium", "High"] },
+                  effort: { type: "string", enum: ["Low", "Medium", "High"] },
+                  subtasks: { type: "array", items: { type: "string" } }
+                },
+                required: ["title", "deadline", "durationHours", "urgency", "impact", "effort", "subtasks"]
+              }
+            }
+          })
+        });
+
+        const data = await response.json();
+        const jsonText = data.candidates[0].content.parts[0].text;
+        const taskData = JSON.parse(jsonText);
+
+        const newTask = {
+          id: Date.now().toString(),
+          title: taskData.title,
+          deadline: taskData.deadline,
+          durationHours: taskData.durationHours,
+          urgency: taskData.urgency,
+          impact: taskData.impact,
+          effort: taskData.effort,
+          subtasks: taskData.subtasks
+        };
+
+        tasks.push(newTask);
+        renderTasks();
+        renderCalendar();
+        document.getElementById("statusMsg").innerText = "Task processed successfully!";
+      } catch (error) {
+        console.error("Gemini Parse Failure:", error);
+        document.getElementById("statusMsg").innerText = "Error parsing text. Try again.";
+      }
+    }
+
+    // Render Matrix Task cards
+    function renderTasks() {
+      document.getElementById("q-do-first").innerHTML = "";
+      document.getElementById("q-schedule").innerHTML = "";
+      document.getElementById("q-delegate").innerHTML = "";
+      document.getElementById("q-defer").innerHTML = "";
+
+      tasks.forEach(t => {
+        let quadrantId = "q-defer";
+        if (t.impact === "High" && t.urgency === "High") quadrantId = "q-do-first";
+        else if (t.impact === "High" && t.urgency !== "High") quadrantId = "q-schedule";
+        else if (t.impact !== "High" && t.urgency === "High") quadrantId = "q-delegate";
+
+        const card = document.createElement("div");
+        
+        // Check if task is high risk
+        const isUrgent = t.urgency === "High";
+        const riskClass = isUrgent ? "risk-escalated" : "";
+
+        card.className = `p-3.5 rounded-xl border text-left cursor-pointer transition-all duration-300 transform hover:scale-[1.02] ${
+          selectedTaskId === t.id 
+            ? "bg-violet-950/40 border-violet-500 shadow-lg shadow-violet-500/10" 
+            : "bg-slate-950/60 border-slate-850 hover:border-slate-800 hover:bg-slate-900/40"
+        } ${riskClass}`;
+        
+        card.onclick = () => selectTask(t.id);
+        
+        card.innerHTML = `
+          <div class="flex justify-between items-start">
+            <h4 class="font-bold text-xs text-slate-100 leading-tight">${t.title}</h4>
+            <span class="text-[9px] px-2 py-0.5 rounded-md bg-slate-900 text-slate-400 font-mono font-bold">${t.durationHours}h</span>
+          </div>
+          <div class="flex items-center justify-between mt-2.5">
+            <span class="text-[9px] text-slate-500 font-medium">Due: ${new Date(t.deadline).toLocaleDateString()}</span>
+            <div class="flex space-x-1">
+              <span class="text-[8px] font-bold px-1.5 py-0.5 rounded ${t.effort === 'High' ? 'bg-red-500/10 text-red-400' : 'bg-slate-800 text-slate-400'}">${t.effort}</span>
+            </div>
+          </div>
+        `;
+        
+        document.getElementById(quadrantId).appendChild(card);
+      });
+    }
+
+    // Select active task and show side panels
+    function selectTask(id) {
+      selectedTaskId = id;
+      renderTasks();
+      
+      const task = tasks.find(t => t.id === id);
+      if (task) {
+        document.getElementById("noTaskSelected").classList.add("hidden");
+        document.getElementById("selectedTaskDetails").classList.remove("hidden");
+        
+        document.getElementById("focusTitle").innerText = task.title;
+        document.getElementById("focusMetaDeadline").innerText = `Due: ${new Date(task.deadline).toLocaleDateString()}`;
+        document.getElementById("focusMetaDuration").innerText = `${task.durationHours} hrs`;
+        
+        // Reset displays
+        document.getElementById("planOutputContainer").classList.add("hidden");
+        document.getElementById("planText").innerText = "";
+        document.getElementById("emailDraftContainer").classList.add("hidden");
+
+        // Toggle Deadline Guardian if task is urgent
+        const guardian = document.getElementById("guardianCard");
+        if (task.urgency === "High") {
+          guardian.classList.remove("hidden");
+          guardian.classList.add("border-rose-500/40");
+        } else {
+          guardian.classList.add("hidden");
+        }
+      }
+    }
+
+    // Call Gemini API to generate a micro action plan
+    async function requestActionPlan() {
+      const task = tasks.find(t => t.id === selectedTaskId);
+      if (!task || !apiKey) return;
+
+      document.getElementById("planText").innerText = "Analyzing plan routes...";
+      document.getElementById("planOutputContainer").classList.remove("hidden");
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+      
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Create a step-by-step 60-minute Focus Plan for this task: "${task.title}". The task has an estimated total duration of ${task.durationHours} hours. Give exact time slots (e.g. 0-15m, 15-45m) and list the subtasks: ${task.subtasks.join(", ")}.` }] }]
+          })
+        });
+
+        const data = await response.json();
+        const planText = data.candidates[0].content.parts[0].text;
+        document.getElementById("planText").innerText = planText;
+      } catch (error) {
+        console.error("Gemini Plan Error:", error);
+        document.getElementById("planText").innerText = "Failed to load plan.";
+      }
+    }
+
+    // Call Gemini to draft an apology email (Guardian)
+    async function draftApology() {
+      const task = tasks.find(t => t.id === selectedTaskId);
+      if (!task || !apiKey) return;
+
+      document.getElementById("emailDraftContainer").classList.remove("hidden");
+      document.getElementById("emailDraftText").innerText = "Drafting extension email...";
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+
+      try {
+        const response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: `Draft a professional, polite email requesting a slight deadline extension for this task: "${task.title}". The deadline is on ${new Date(task.deadline).toLocaleDateString()}. Explain that you need a little more time to complete the subtasks: ${task.subtasks.join(", ")}. Keep it brief.` }] }]
+          })
+        });
+
+        const data = await response.json();
+        const emailText = data.candidates[0].content.parts[0].text;
+        document.getElementById("emailDraftText").innerText = emailText;
+      } catch (error) {
+        console.error("Gemini Email Error:", error);
+        document.getElementById("emailDraftText").innerText = "Failed to draft email.";
+      }
+    }
+
+    // Render mockup calendar events
+    function renderCalendar() {
+      const list = document.getElementById("calendarMockList");
+      if (tasks.length === 0) {
+        list.innerHTML = `<p class="text-slate-500 text-center py-6 text-xs">Your calendar is currently clear. Add a task to block focus time.</p>`;
+        return;
+      }
+
+      list.innerHTML = "";
+      tasks.forEach((t, i) => {
+        const event = document.createElement("div");
+        event.className = "flex items-center space-x-4 p-3 bg-slate-950/60 rounded-xl border border-slate-850 hover:border-slate-800 transition-all duration-300 border-l-4 border-l-violet-500";
+        event.innerHTML = `
+          <div class="text-center font-bold px-1.5 text-violet-400 font-mono text-[11px] leading-tight">
+            <div>${9 + (i * 2)}:00</div>
+            <div class="text-[8px] text-slate-500 font-normal uppercase">AM</div>
+          </div>
+          <div class="truncate">
+            <div class="font-bold text-xs text-slate-200 truncate">[Focus Block] ${t.title}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5 flex items-center">
+              <span class="w-1 h-1 bg-emerald-500 rounded-full mr-1.5"></span>
+              Google Calendar Synced
+            </div>
+          </div>
+        `;
+        list.appendChild(event);
+      });
+    }
+
+    function clearTasks() {
+      tasks = [];
+      selectedTaskId = null;
+      document.getElementById("noTaskSelected").classList.remove("hidden");
+      document.getElementById("selectedTaskDetails").classList.add("hidden");
+      document.getElementById("guardianCard").classList.add("hidden");
+      renderTasks();
+      renderCalendar();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "name": "Orbit",
+  "description": "An active AI productivity companion featuring advanced priority sorting, global search filters, real-time desktop alerts, and automated email notification dispatches before deadlines are missed.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
